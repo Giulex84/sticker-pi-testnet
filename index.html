@@ -841,10 +841,10 @@
             <div class="pack">✨</div>
             <strong data-i18n="bonus">Bonus Pack</strong>
             <p id="bonusSubText" class="muted" data-i18n="bonusSub">
-              Buy one bonus pack for 0.01 Pi.
+              Buy one bonus pack for 0.01 Test-Pi.
             </p>
             <button id="payBtn" class="primary wide" data-i18n="buy">
-              Buy for 0.01 Pi
+              Buy for 0.01 Test-Pi
             </button>
             <div id="paymentStatus" class="status"></div>
           </div>
@@ -1074,8 +1074,8 @@
             "Each pack contains 3 stickers. Use extra copies in Duplicates to complete your album.",
           open: "Open pack",
           bonus: "Bonus Pack",
-          bonusSub: "Buy one bonus pack for 0.01 Pi.",
-          buy: "Buy for 0.01 Pi",
+          bonusSub: "Buy one bonus pack for 0.01 Test-Pi.",
+          buy: "Buy for 0.01 Test-Pi",
           safeTrade: "Duplicate tracking",
           safeTradeSub:
             "Convert extra copies into a missing sticker of your choice. Keep at least one copy of every sticker.",
@@ -1147,8 +1147,8 @@
           openPackSub: "每包包含 3 张贴纸。在重复贴纸页面使用额外副本完善图鉴。",
           open: "开启卡包",
           bonus: "奖励卡包",
-          bonusSub: "使用 0.01 Pi 购买一个奖励卡包。",
-          buy: "用 0.01 Pi 购买",
+          bonusSub: "使用 0.01 Test-Pi 购买一个奖励卡包。",
+          buy: "用 0.01 Test-Pi 购买",
           safeTrade: "重复贴纸记录",
           safeTradeSub:
             "将额外副本转换为你选择的缺失贴纸。每种贴纸至少保留一张。",
@@ -1219,7 +1219,7 @@
         }
         document.getElementById("activeAlbumHint").textContent=zh ? `当前卡包和重复副本属于：${albumName()}` : `Packs and duplicate conversions belong to ${albumName()}.`;
         document.getElementById("masterBadge").textContent=activeAlbum()===2?"🏆 Ocean Collector · Album 2":"🏆 Master Collector · Album 1";
-        document.getElementById("bonusSubText").textContent=zh ? `0.01 Pi 购买 ${albumName()} 的一个卡包。` : `Buy one pack for ${albumName()} for 0.01 Pi.`;
+        document.getElementById("bonusSubText").textContent=zh ? `0.01 Test-Pi 购买 ${albumName()} 的一个卡包。` : `Buy one pack for ${albumName()} for 0.01 Test-Pi.`;
       }
       async function switchAlbum(id){
         if(albumSwitchBusy||packOpenBusy||pendingPackRequest()||gameTimer||paymentFlowBusy||pendingPayment||conversionBusy||pendingConversion()) {
