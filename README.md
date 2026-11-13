@@ -1,5 +1,12 @@
 # Sticker.pi Testnet
 
+## App documentation · 14 November 2026
+
+[Privacy Policy](privacy.html) · [Terms of Service](terms.html)
+
+The privacy notice covers the controlled A2U test and Testnet rankings. The terms describe the optional 0.01 Test-Pi Bonus Pack.
+
+
 Sticker.pi Testnet is the isolated testing build of the Pi Network collectible skill game.
 
 ## Test release
