@@ -36,9 +36,13 @@ Testnet and Mainnet use separate repositories, Vercel projects, Pi app credentia
 
 Peer-to-peer duplicate exchange is **not active**. The Duplicates screen supports server-verified conversion. Peer-to-peer exchange remains unavailable.
 
+## Dashboard metrics
+
+The owner dashboard reads historical general-activity counters. New events are not written by the current Testnet metrics recorder; the separate controlled A2U counters below are not affected.
+
 ## Controlled A2U test
 
-The five-user Test-Pi A2U reward is a controlled developer test, not part of the normal product path. Its card is visible after authentication on the normal Testnet app URL. The owner sees verified A2U payment count, distinct recipient wallet count and the five-wallet threshold status. The status action never creates or submits a payment. Recipient wallets are counted from Pi-verified payment `to_address` values using server-side SHA-256 hashes; legacy completed claims are reconciled through Pi before inclusion. Execution requires the paired Testnet app API key, a dedicated Testnet app-wallet seed and Pi Platform A2U authorization.
+The five-user Test-Pi A2U reward is a controlled developer test, not part of the normal product path. Its card is visible after authentication on the normal Testnet app URL. The owner sees verified A2U payment count, distinct recipient wallet count and the five-wallet threshold status. The five-wallet threshold uses distinct verified recipient wallets, not the number of verified payments. Status never creates or submits a payment; it can reconcile and update legacy counter records. Recipient wallets are counted from Pi-verified payment `to_address` values using server-side SHA-256 hashes; legacy completed claims are reconciled through Pi before inclusion. Execution requires the paired Testnet app API key, a dedicated Testnet app-wallet seed and Pi Platform A2U authorization.
 
 Never use a personal wallet passphrase or Mainnet wallet seed.
 
