@@ -49,3 +49,10 @@ The Testnet candidate supports five separate 24-sticker albums (120 stickers): P
 Existing `sticker:player:*`, leaderboard and purchase records remain in place. The Testnet challenge namespace, SDK sandbox mode, product, price, credentials and controlled A2U endpoint are preserved. Previous payments without album metadata belong to Album 1. Inventory updates reject stale lock owners; opening and conversion receipts prevent duplicate delivery. No live payment or data reset is performed by tests.
 
 Run `npm test` for UI, API, admin and the existing controlled-A2U mocks. Set `REDIS_TEST_SERVER` to a local redis-server executable for isolated Lua integration tests. Run `npm run check:build` for static syntax checks. Refresh the Testnet app in Pi Browser and verify all five albums, the bonus and mobile rankings manually.
+
+## Dependency checks (local, no real payments)
+
+- [x] Node 22 static build and regression suite, including isolated Redis and controlled A2U recovery.
+- [x] Scoped dependency audit: zero known vulnerabilities at verification time (2027-01-01).
+- [x] Synthetic SDK transport and signed XDR/hash match the pre-patch fixture.
+- [ ] Verify on the deployed Testnet in Pi Browser after approval; do not use Mainnet credentials or actual Pi.

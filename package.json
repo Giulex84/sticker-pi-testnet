@@ -10,8 +10,18 @@
     "pi-backend": "0.1.3"
   },
   "scripts": {
-    "test": "node check-progress.cjs && node check-conversion.mjs && node check-conversion-ui.cjs && node check-admin.cjs && node tests/check-recovery-ui.cjs && node tests/check-redis.mjs && node test-a2u.mjs && node tests/check-testnet.cjs",
+    "test": "node check-progress.cjs && node check-conversion.mjs && node check-conversion-ui.cjs && node check-admin.cjs && node tests/check-recovery-ui.cjs && node tests/check-redis.mjs && node test-a2u.mjs && node tests/check-testnet.cjs && node tests/check-sdk-transport.cjs",
     "test:redis": "node tests/check-redis.mjs",
     "check:build": "node check-build.cjs"
+  },
+  "overrides": {
+    "pi-backend": {
+      "axios": "1.22.0",
+      "stellar-sdk": {
+        "axios": "0.36.0",
+        "toml": "5.0.1"
+      }
+    },
+    "follow-redirects": "1.16.2"
   }
 }

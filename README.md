@@ -91,3 +91,7 @@ Run `npm test` for UI, API, admin and the existing controlled-A2U mocks. Set `RE
 ## Minimal analytics release
 
 New Testnet analytics collection is disabled at the telemetry boundary. Existing historical data is preserved under the existing retention policy. Gameplay persistence, security controls and payment test receipts are unchanged.
+
+## Dependency security checks
+
+The Testnet candidate retains `pi-backend@0.1.3` and `stellar-sdk@10.4.1` (including the existing signing engine). Scoped overrides pin Axios 1.22.0 (Pi backend) / 0.36.0 (Stellar), follow-redirects 1.16.2, and TOML 5.0.1. Verify with `npm ci`, `npm audit --omit=dev`, and `npm test` under Node 22. The SDK transport regression uses synthetic keys and a loopback-only fake Pi/Horizon server: it checks request headers, 503 handling, amount and network, signed XDR/hash against the prior dependency set, duplicate submission rejection, completion and TOML parsing. No external Pi payment, funded wallet, live login or production dependency upgrade is exercised. The legacy Stellar packages still have upstream deprecation notices; migration is a separate task, not part of this candidate.
