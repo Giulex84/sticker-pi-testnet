@@ -144,3 +144,49 @@ console.log('Negative payment/UTC tests passed: forged metadata/UID/amount/netwo
 Object.assign(payment,goodPayment,{status:{cancelled:true}});assert.equal((await pay({action:'recover',paymentId:payment.identifier})).body.cancelled,true);
 Object.assign(payment,goodPayment,{user_uid:'other',status:{cancelled:true}});assert.equal((await pay({action:'recover',paymentId:payment.identifier})).code,400);
 console.log('Confirmed cancellation recovery clears a pending request only after server payment ownership/product validation.');
+
+// Expansion: append IDs without changing legacy inventory or purchase routes.
+const {ALBUM_IDS,albumIndices,albumUnlocked,claimAlbumReward}=await import('./lib/store.js');
+assert.deepEqual(ALBUM_IDS,[1,2,3,4,5]);
+assert.deepEqual(ALBUM_IDS.flatMap(albumIndices),Array.from({length:120},(_,i)=>i));
+assert.equal(albumUnlocked(defaultPlayer(uid,name),6),false);
+p=await seed(Object.fromEntries(Array.from({length:48},(_,i)=>[i,1])));
+d=await selectPlayerAlbum(uid,name,3);assert.equal(d.starterGranted,true);
+await assert.rejects(()=>selectPlayerAlbum(uid,name,4),/Complete Album 3/);
+await assert.rejects(()=>selectPlayerAlbum(uid,name,6),/Invalid album/);
+await assert.rejects(()=>selectPlayerAlbum(uid,name,"3"),/Invalid album/);
+for(const id of [3,4,5]){
+  const offset=(id-1)*24;
+  p=await seed(Object.fromEntries(Array.from({length:offset},(_,i)=>[i,1])));
+  d=await selectPlayerAlbum(uid,name,id);assert.equal(d.starterGranted,true);
+  d=await selectPlayerAlbum(uid,name,id);assert.equal(d.starterGranted,false);
+  d=await openPlayerPack(uid,name,{openId:'new-album-'+id,albumId:id});
+  assert.equal(new Set(d.reveal).size,3);
+  assert(d.reveal.every(i=>i>=offset&&i<offset+24));
+  const balance=d.player.packs;
+  d=await openPlayerPack(uid,name,{openId:'new-album-'+id,albumId:id});
+  assert.equal(d.alreadyOpened,true);assert.equal(d.player.packs,balance);
+  await assert.rejects(()=>openPlayerPack(uid,name,{openId:'new-album-'+id,albumId:1}),/another album/);
+  // Complete the album via a confirmed duplicate conversion; prior albums remain untouched.
+  p=await seed(Object.fromEntries(Array.from({length:offset+23},(_,i)=>[i,i===offset?25:1])));
+  d=await selectPlayerAlbum(uid,name,id);plan=quoteDuplicateConversion(d.player,offset+23);
+  assert.equal(plan.cost,24);assert(plan.consumed.every(x=>x.index>=offset&&x.index<offset+24));
+  d=await convertDuplicates(uid,name,request(plan,'complete_new_album_'+id));
+  assert.equal(d.albumCompleted,true);assert.equal(d.player.xp,250);assert.equal(d.player.packs,4);
+  assert.equal(d.player.collection[offset],1);assert.equal(d.player.collection[0],1);
+  assert.equal(d.player.badges.includes(['cosmic_collector_s3','mythical_collector_s4','dino_collector_s5'][id-3]),true);
+  d=await claimAlbumReward(uid,name);assert.equal(d.alreadyClaimed,true);assert.equal(d.player.packs,4);
+  if(id<5)assert.equal(albumUnlocked(d.player,id+1),true);
+  // Official payment album remains bound even after switching, replay cannot grant twice.
+  await selectPlayerAlbum(uid,name,1);
+  Object.assign(payment,goodPayment,{identifier:'new-paid-'+id,memo:`Sticker.pi Album ${id} Bonus Pack`,metadata:{product:'sticker_bonus_pack_testnet_v1',albumId:id},status:{developer_completed:true,transaction_verified:true}});
+  paid=await pay({action:'complete',paymentId:payment.identifier,txid:'verified-tx'});
+  assert.equal(paid.code,200);assert.equal(paid.body.player.packsByAlbum[id],5);assert.equal(paid.body.player.packsByAlbum[1],1);
+  paid=await pay({action:'recover',paymentId:payment.identifier});assert.equal(paid.body.alreadyGranted,true);assert.equal(paid.body.player.packsByAlbum[id],5);
+}
+p=await seed({0:1});Object.assign(payment,goodPayment,{identifier:'locked-album-payment',memo:'Sticker.pi Album 5 Bonus Pack',metadata:{product:'sticker_bonus_pack_testnet_v1',albumId:5},status:{developer_completed:true,transaction_verified:true}});assert.equal((await pay({action:'complete',paymentId:payment.identifier,txid:'verified-tx'})).code,409);
+for(const id of [0,6,'4']){
+ Object.assign(payment,goodPayment,{identifier:'invalid-album-payment',memo:`Sticker.pi Album ${id} Bonus Pack`,metadata:{product:'sticker_bonus_pack_testnet_v1',albumId:id},status:{developer_completed:true,transaction_verified:true}});assert.equal((await pay({action:'complete',paymentId:payment.identifier,txid:'verified-tx'})).code,400);
+}
+assert.throws(()=>quoteDuplicateConversion(p,120),/Invalid target/);
+console.log('Five-album expansion: sequential unlocks, exact index ranges, one-time starter/completion, pack and conversion replay, paid routing and invalid input passed.');

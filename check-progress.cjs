@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('index.html','utf8'),script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-const els=new Map();function el(id){if(!els.has(id))els.set(id,{setAttribute(){},focus(){},textContent:'',innerHTML:'',style:{},classList:{toggle(){},add(){},remove(){},contains(){return false}},appendChild(){}});return els.get(id)}
+const els=new Map();function el(id){if(!els.has(id))els.set(id,{setAttribute(){},focus(){},textContent:'',innerHTML:'',style:{},dataset:{},classList:{toggle(){},add(){},remove(){},contains(){return false}},appendChild(){}});return els.get(id)}
 const ctx={Pi:{init(){}},document:{addEventListener(){},body:{style:{}},documentElement:{},getElementById:el,querySelectorAll(){return[]},createElement(){return {className:'',innerHTML:''}}},localStorage:{getItem(){return 'en'},setItem(){}},navigator:{},location:{},console,queueMicrotask,setTimeout,clearTimeout,setInterval,clearInterval,requestAnimationFrame:f=>f()};
-vm.createContext(ctx);vm.runInContext(script+';globalThis.check={set:p=>{player={...player,...p};render()},next:showNextGoal};',ctx);
+vm.createContext(ctx);vm.runInContext(script+';globalThis.check={set:p=>{player={...player,...p};render()},next:showNextGoal,catalog:stickers,celebrate:showAlbumCelebration,rarity:sticks=>sticks.map(s=>s[2])};',ctx);
 ctx.check.set({packs:0,collection:{0:1},daily:{bestScore:20,runPackGranted:false,packsOpened:0,newUnique:0}});
 assert.equal(el('q1').textContent,'20/25');assert.match(el('nextGoalBtn').textContent,/Play/);assert.match(el('albumGoalHint').textContent,/23 stickers/);
 ctx.check.set({packs:1,daily:{bestScore:28,runPackGranted:true,packsOpened:1,newUnique:2}});
@@ -31,3 +31,23 @@ assert.match(el('skillGoalHelp').textContent,/bonus earned.*Album 2/);
 ctx.check.set({daily:{runsCompleted:1,bestEligibleAccuracy:0,bestCombo:9}});
 assert.equal(el('q2').textContent,'1/3');assert.equal(el('q3').textContent,'0/90%');assert.equal(el('q4').textContent,'9/15');
 console.log('Skill goals display server progress and completed count.');
+
+assert.equal(ctx.check.catalog.length,120);
+const rarity=Array.from(ctx.check.catalog.slice(0,24),s=>s[2]);
+for(let album=1;album<=5;album++){
+ const cards=Array.from(ctx.check.catalog.slice((album-1)*24,album*24));
+ assert.equal(cards.length,24);
+ assert.equal(new Set(cards.map(s=>s[0])).size,24,'Distinct game symbols within each album');
+ assert.deepEqual(cards.map(s=>s[2]),rarity);
+}
+ctx.check.set({activeAlbum:1,collection:Object.fromEntries(Array.from({length:48},(_,i)=>[i,1]))});
+assert.equal(el('album3Btn').disabled,false);assert.equal(el('album4Btn').disabled,true);assert.equal(el('album5Btn').disabled,true);
+ctx.check.set({activeAlbum:4,collection:Object.fromEntries(Array.from({length:74},(_,i)=>[i,1]))});
+assert.equal(el('collectionValue').textContent,'2 / 24');assert.equal(el('album4Btn').disabled,false);assert.equal(el('album5Btn').disabled,true);
+assert.match(el('activeAlbumHint').textContent,/Mythical Realms/);
+assert.match(el('albumGoalHint').textContent,/Mythical Collector/);
+ctx.check.celebrate(4);assert.equal(el('nextAlbumBtn').dataset.album,'5');assert.match(el('completionReward').textContent,/Mythical Collector/);
+ctx.check.set({activeAlbum:5,collection:Object.fromEntries(Array.from({length:100},(_,i)=>[i,1]))});
+assert.equal(el('album5Btn').disabled,false);assert.equal(el('uniqueValue').textContent,100);assert.match(el('albumGoalHint').textContent,/Dino Collector/);
+ctx.check.celebrate(5);assert.match(el('completionReward').textContent,/Dino Collector/);
+console.log('Five-album UI: 120 distinct-within-album symbols, aligned rarities, sequential unlocks and next-album action passed.');

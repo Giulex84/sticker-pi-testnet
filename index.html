@@ -654,6 +654,9 @@
         <div class="albumSelector" aria-label="Select album">
           <button id="album1Btn" class="secondary albumChoice" onclick="switchAlbum(1)"></button>
           <button id="album2Btn" class="secondary albumChoice" onclick="switchAlbum(2)"></button>
+          <button id="album3Btn" class="secondary albumChoice" onclick="switchAlbum(3)"></button>
+          <button id="album4Btn" class="secondary albumChoice" onclick="switchAlbum(4)"></button>
+          <button id="album5Btn" class="secondary albumChoice" onclick="switchAlbum(5)"></button>
         </div>
         <p id="activeAlbumHint" class="mini muted"></p>
         <div class="dashboard">
@@ -877,7 +880,7 @@
                 ><span class="muted" data-i18n="profileSub"
                   >Play each day, grow your album and unlock the Master Collector badge.</span
                 >
-                <span id="masterBadge" class="pill hidden" style="margin-top:10px">🏆 Master Collector · Season 1</span>
+                <span id="masterBadge" class="pill hidden" style="margin-top:10px">🏆 Master Collector · Album 1</span>
               </div>
             </div>
           </div>
@@ -906,7 +909,7 @@
         </section>
         <footer class="footer">
           <a href="/privacy.html" data-i18n="privacy">Privacy</a> ·
-          <a href="/terms.html" data-i18n="terms">Terms</a><br /><br />Sticker.pi Testnet · v1.1.2
+          <a href="/terms.html" data-i18n="terms">Terms</a><br /><br />Sticker.pi Testnet · v1.2.0
         </footer>
       </section>
     </main>
@@ -928,7 +931,7 @@
       <div class="celebrationCard">
         <div class="celebrationIcon">🏆✨</div>
         <h2 id="completionTitle">Album complete!</h2>
-        <p id="completionText" class="muted">You collected all 24 Season 1 stickers.</p>
+        <p id="completionText" class="muted">You collected all 24 stickers in this album.</p>
         <p id="completionReward"><b>Master Collector</b><br>+250 XP · +3 celebration packs</p>
         <button id="nextAlbumBtn" class="secondary wide hidden" style="margin-bottom:10px" onclick="startNextAlbum()">Explore Album 2</button>
         <button id="closeCelebration" class="primary wide">Continue</button>
@@ -996,11 +999,98 @@
         ["🪨","Tide Stone","common"],["🪷","Water Lily","rare"],
         ["🗺️","Sunken Map","epic"],["🏰","Lost Atlantis","legendary"]
       );
+      stickers.push(
+        ["☄️", "Comet Trail", "common"],
+        ["👨‍🚀", "Star Voyager", "rare"],
+        ["🌑", "Silent Moon", "common"],
+        ["🛰️", "Sky Satellite", "common"],
+        ["🔭", "Deep Sky", "rare"],
+        ["🪨", "Meteor Pebble", "common"],
+        ["🌠", "Falling Light", "common"],
+        ["🌌", "Spiral Galaxy", "epic"],
+        ["🌞", "Solar Crown", "epic"],
+        ["🧑‍🔬", "Cosmic Scientist", "rare"],
+        ["🧭", "Stellar Compass", "rare"],
+        ["🔋", "Power Cell", "common"],
+        ["🤖", "Moon Rover", "common"],
+        ["💫", "Stardust Ring", "rare"],
+        ["🧰", "Explorer Kit", "common"],
+        ["⚛️", "Quantum Core", "epic"],
+        ["🌒", "Lunar Crescent", "rare"],
+        ["🛡️", "Astro Shield", "common"],
+        ["🌀", "Wormhole Gate", "epic"],
+        ["📡", "Deep Space Signal", "rare"],
+        ["❄️", "Ice Crystal", "common"],
+        ["🧪", "Nebula Sample", "rare"],
+        ["💥", "Supernova Burst", "epic"],
+        ["👑", "Cosmic Sovereign", "legendary"]
+      );
+      stickers.push(
+        ["🪶", "Phoenix Feather", "common"],
+        ["🦄", "Silver Unicorn", "rare"],
+        ["🕯️", "Mystic Candle", "common"],
+        ["🗝️", "Enchanted Key", "common"],
+        ["🧚", "Woodland Fairy", "rare"],
+        ["🍄", "Forest Mushroom", "common"],
+        ["🪄", "Apprentice Wand", "common"],
+        ["🐉", "Emerald Dragon", "epic"],
+        ["🦅", "Sky Griffin", "epic"],
+        ["🐺", "Moon Wolf", "rare"],
+        ["🧜", "Ocean Siren", "rare"],
+        ["🔮", "Crystal Orb", "common"],
+        ["📜", "Ancient Scroll", "common"],
+        ["🧞", "Desert Genie", "rare"],
+        ["🏮", "Spirit Lantern", "common"],
+        ["🦁", "Golden Sphinx", "epic"],
+        ["🦌", "Sacred Stag", "rare"],
+        ["🪵", "Sacred Grove", "common"],
+        ["🔥", "Eternal Phoenix", "epic"],
+        ["🦇", "Night Familiar", "rare"],
+        ["🗿", "Stone Guardian", "common"],
+        ["🧙", "Arcane Wizard", "rare"],
+        ["⚔️", "Titan Blade", "epic"],
+        ["👑", "Mythical Sovereign", "legendary"]
+      );
+      stickers.push(
+        ["🦴", "Fossil Bone", "common"],
+        ["🦕", "Long-neck Giant", "rare"],
+        ["🥚", "Dino Egg", "common"],
+        ["🌿", "Jurassic Fern", "common"],
+        ["🦣", "Prehistoric Mammoth", "rare"],
+        ["🪨", "Dig Stone", "common"],
+        ["🔍", "Field Lens", "common"],
+        ["🌋", "Volcanic Peak", "epic"],
+        ["🦅", "Ancient Sky Hunter", "epic"],
+        ["🐊", "Ancient Crocodile", "rare"],
+        ["🐢", "Ancient Turtle", "rare"],
+        ["🧭", "Expedition Compass", "common"],
+        ["⛏️", "Excavation Pick", "common"],
+        ["🐚", "Ammonite Fossil", "rare"],
+        ["🪵", "Petrified Wood", "common"],
+        ["💎", "Amber Gem", "epic"],
+        ["🦂", "Fossil Scorpion", "rare"],
+        ["🏕️", "Base Camp", "common"],
+        ["🌠", "Extinction Meteor", "epic"],
+        ["🦷", "Giant Tooth", "rare"],
+        ["🗺️", "Fossil Map", "common"],
+        ["🪲", "Amber Insect", "rare"],
+        ["🏛️", "Fossil Museum", "epic"],
+        ["🦖", "Tyrant King", "legendary"]
+      );
       var albumSwitchBusy=false,paymentFlowBusy=false,packOpenBusy=false,stateRequestSequence=0,stateAppliedSequence=0;
-      function activeAlbum(){return player.activeAlbum===2?2:1}
-      function albumIndices(id=activeAlbum()){return Array.from({length:24},(_,i)=>(id===2?24:0)+i)}
-      function albumName(id=activeAlbum()){return id===2 ? (lang()==="zh" ? "图鉴 2 · 海洋奇境" : "Album 2 · Ocean Wonders") : (lang()==="zh" ? "图鉴 1 · Pioneer Collection" : "Album 1 · Pioneer Collection")}
-      function albumBadge(){return activeAlbum()===2?"ocean_collector_s2":"master_collector_s1"}
+      const ALBUMS=[
+        {id:1,icon:"✨",en:"Pioneer Collection",zh:"Pioneer Collection",collector:"Master Collector",collectorZh:"收藏大师",badge:"master_collector_s1"},
+        {id:2,icon:"🌊",en:"Ocean Wonders",zh:"海洋奇境",collector:"Ocean Collector",collectorZh:"海洋收藏家",badge:"ocean_collector_s2"},
+        {id:3,icon:"🌌",en:"Cosmic Explorers",zh:"宇宙探索者",collector:"Cosmic Collector",collectorZh:"宇宙收藏家",badge:"cosmic_collector_s3"},
+        {id:4,icon:"🐉",en:"Mythical Realms",zh:"神话秘境",collector:"Mythical Collector",collectorZh:"神话收藏家",badge:"mythical_collector_s4"},
+        {id:5,icon:"🦖",en:"Dino Discovery",zh:"恐龙探索",collector:"Dino Collector",collectorZh:"恐龙收藏家",badge:"dino_collector_s5"}
+      ];
+      const ALBUM_IDS=ALBUMS.map(a=>a.id);
+      function activeAlbum(){return ALBUM_IDS.includes(player.activeAlbum)?player.activeAlbum:1}
+      function albumIndices(id=activeAlbum()){return Array.from({length:24},(_,i)=>(id-1)*24+i)}
+      function albumName(id=activeAlbum()){const a=ALBUMS.find(a=>a.id===id)||ALBUMS[0];return lang()==="zh"?`图鉴 ${a.id} · ${a.zh}`:`Album ${a.id} · ${a.en}`}
+      function collectorName(id=activeAlbum()){const a=ALBUMS.find(a=>a.id===id)||ALBUMS[0];return lang()==="zh"?a.collectorZh:a.collector}
+      function albumBadge(){return ALBUMS[activeAlbum()-1].badge}
       function totalUnique(){return Object.values(player.collection||{}).filter(n=>Number(n)>0).length}
       let player = {
         version: 4,
@@ -1053,7 +1143,7 @@
           goldRun: "Gold run!",
           runComplete: "Run complete",
           albumComplete: "Album complete!",
-          albumCompleteText: "You collected all 24 Season 1 stickers.",
+          albumCompleteText: "You collected all 24 stickers in this album.",
           continue: "Continue",
           completionReward: "Master Collector|+250 XP · +3 celebration packs",
           seconds: "seconds",
@@ -1127,7 +1217,7 @@
           goldRun: "金牌挑战！",
           runComplete: "挑战完成",
           albumComplete: "图鉴完成！",
-          albumCompleteText: "你已收集第 1 赛季全部 24 张贴纸。",
+          albumCompleteText: "你已收集此图鉴全部 24 张贴纸。",
           continue: "继续",
           completionReward: "收藏大师|+250 经验 · +3 庆祝卡包",
           seconds: "秒",
@@ -1210,15 +1300,16 @@
         return albumIndices(id).filter(i=>Number(player.collection?.[i])>0).length;
       }
       function renderAlbumSelector(){
-        const zh=lang()==="zh",unlocked=uniqueCount(1)===24;
-        for(const id of [1,2]){
+        const zh=lang()==="zh";
+        for(const a of ALBUMS){
+          const id=a.id,unlocked=id===1||ALBUM_IDS.slice(0,id-1).every(n=>uniqueCount(n)===24);
           const button=document.getElementById("album"+id+"Btn");
-          button.innerHTML=`${id===2?"🌊":"✨"} ${albumName(id)}<small>${uniqueCount(id)}/24 · ${id===2&&!unlocked?(zh?"完成图鉴 1 解锁":"Complete Album 1 to unlock"):(zh?"永久收藏":"Permanent collection")}</small>`;
-          button.disabled=albumSwitchBusy || (id===2&&!unlocked);
+          button.innerHTML=`${a.icon} ${albumName(id)}<small>${uniqueCount(id)}/24 · ${!unlocked?(zh?`完成前 ${id-1} 本图鉴解锁`:`Complete ${id===2?"Album 1":`Albums 1–${id-1}`} to unlock`):(zh?"永久收藏":"Permanent collection")}</small>`;
+          button.disabled=albumSwitchBusy || !unlocked;
           button.classList.toggle("active",activeAlbum()===id);
         }
         document.getElementById("activeAlbumHint").textContent=zh ? `当前卡包和重复副本属于：${albumName()}` : `Packs and duplicate conversions belong to ${albumName()}.`;
-        document.getElementById("masterBadge").textContent=activeAlbum()===2?"🏆 Ocean Collector · Album 2":"🏆 Master Collector · Album 1";
+        document.getElementById("masterBadge").textContent=`🏆 ${collectorName()} · ${albumName()}`;
         document.getElementById("bonusSubText").textContent=zh ? `0.01 Test-Pi 购买 ${albumName()} 的一个卡包。` : `Buy one pack for ${albumName()} for 0.01 Test-Pi.`;
       }
       async function switchAlbum(id){
@@ -1233,9 +1324,9 @@
         document.getElementById("packReveal").innerHTML="";document.getElementById("packSummary").textContent="";
         if(document.getElementById("payBtn").textContent==="Purchased ✓"){document.getElementById("payBtn").disabled=false;document.getElementById("payBtn").textContent=dict[lang()].buy;}
         conversionOptions=null;renderAlbum();renderDupes();await loadConversionOptions();
-        if(d.starterGranted)document.getElementById("activeAlbumHint").textContent=lang()==="zh"?"海洋奇境已解锁！获得 1 个免费起始卡包。":"Ocean Wonders unlocked! Your free starter pack is ready.";
+        if(d.starterGranted)document.getElementById("activeAlbumHint").textContent=lang()==="zh"?`${albumName(id)} 已解锁！获得 1 个免费起始卡包。`:`${albumName(id)} unlocked! Your free starter pack is ready.`;
       }
-      async function startNextAlbum(){document.getElementById("albumCelebration").classList.add("hidden");await switchAlbum(2);show("packs")}
+      async function startNextAlbum(){const next=Number(document.getElementById("nextAlbumBtn").dataset.album);if(!ALBUM_IDS.includes(next))return;document.getElementById("albumCelebration").classList.add("hidden");await switchAlbum(next);show("packs")}
       function calcLevel() {
         player.level = Math.max(1, Math.floor((player.xp || 0) / 100) + 1);
       }
@@ -1329,7 +1420,7 @@
         document.getElementById("dailyResetHint").textContent = zh ? "每日挑战于 00:00 UTC 重置。连续天数以完成挑战为准。" : "Daily challenges reset at 00:00 UTC. Complete a run each day to build your streak.";
         const remaining = Math.max(0, 24 - uniqueCount());
         document.getElementById("albumGoalHint").textContent = remaining
-          ? (zh ? `还差 ${remaining} 张即可获得收藏大师、250 经验和 3 个卡包。` : `${remaining} stickers to ${activeAlbum()===2?"Ocean Collector":"Master Collector"}: +250 XP and +3 packs.`)
+          ? (zh ? `还差 ${remaining} 张即可获得${collectorName()}、250 经验和 3 个卡包。` : `${remaining} stickers to ${collectorName()}: +250 XP and +3 packs.`)
           : (zh ? "24/24：图鉴完成！" : "24/24: album complete!");
       }
       async function stateApi(action = "load", payload = {}, retry = true) {
@@ -1371,8 +1462,8 @@
       }
       function showAlbumCelebration(id=activeAlbum()) {
         document.getElementById("completionText").textContent=lang()==="zh" ? `已收集 ${albumName(id)} 的全部 24 张贴纸。` : `You collected all 24 stickers in ${albumName(id)}.`;
-        document.getElementById("completionReward").textContent=(id===2?"Ocean Collector":"Master Collector")+" · +250 XP · +3 packs";
-        document.getElementById("nextAlbumBtn").classList.toggle("hidden",id!==1);
+        document.getElementById("completionReward").textContent=collectorName(id)+" · +250 XP · +3 packs";
+        const next=document.getElementById("nextAlbumBtn");next.classList.toggle("hidden",id>=ALBUMS.length);next.dataset.album=String(id+1);next.textContent=lang()==="zh"?`探索图鉴 ${id+1}`:`Explore Album ${id+1}`;
         document.getElementById("albumCelebration").classList.remove("hidden");
         if (navigator.vibrate) navigator.vibrate([70,40,100,40,140]);
       }
@@ -1812,7 +1903,7 @@
         return pool[Math.floor(Math.random() * pool.length)][1];
       }
       function pendingPackRequest(){
-        try{const r=JSON.parse(localStorage.getItem("sticker-pack:"+player.uid)||"null");return r&&typeof r.openId==="string"&&r.openId.length>0&&r.openId.length<=80&&[1,2].includes(r.albumId)?r:null}catch{return null}
+        try{const r=JSON.parse(localStorage.getItem("sticker-pack:"+player.uid)||"null");return r&&typeof r.openId==="string"&&r.openId.length>0&&r.openId.length<=80&&ALBUM_IDS.includes(r.albumId)?r:null}catch{return null}
       }
       async function openPack() {
         if(packOpenBusy||albumSwitchBusy)return;
